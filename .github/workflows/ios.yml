@@ -140,7 +140,12 @@ jobs:
         run: |
           set -euo pipefail
           rev=$(sed -n 's/^MIXINS_REV=\([0-9a-f]\{40\}\)$/\1/p' packaging/android/native_build.sh)
-          tool=$HOME/.cache/starling-native/mixins-${rev:0:12}/bin/horizon-mixins
+          cache=${NATIVE_CACHE:-$HOME/.cache/starling-native}
+          mkdir -p "$cache"
+          cache=$(cd "$cache" && pwd -P)
+          tools=$cache/mixins-${rev:0:12}
+          mkdir -p "$tools"
+          tool=$tools/bin/horizon-mixins
           if [ -x "$tool" ]; then
             echo "horizon-mixins is in the cache"
             exit 0
