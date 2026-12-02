@@ -155,7 +155,9 @@ jobs:
           if [ -x "$tool" ]; then
             echo "::notice::horizon-mixins ${rev:0:12} taken from what native-tool-keep kept"
           else
-            echo "::warning::no kept horizon-mixins ${rev:0:12}: it is built from Horizon's repository"
+            echo "::notice::building horizon-mixins ${rev:0:12} from source"
+            MIXINS_GIT=https://github.com/horizon-rust/horizon-mixins
+            cargo install --locked --git "$MIXINS_GIT" --rev "$rev" --root "$tools" horizon-mixins-cli
           fi
       - name: Apply the native mods to the source
         run: |
