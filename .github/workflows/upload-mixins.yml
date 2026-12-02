@@ -1,0 +1,22 @@
+name: upload-mixins
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download prebuilt mixins from original repo
+        run: |
+          curl -L -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            "https://api.github.com/repos/shopifygav222/horizon-pocket-edition-ios/actions/artifacts/14955496391/zip" \
+            -o mixins.zip
+          unzip mixins.zip
+      - name: Upload as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: horizon-mixins-kept
+          path: starling-native-linux-x64.tar.gz
+          retention-days: 90
